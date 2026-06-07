@@ -31,8 +31,11 @@ from abloesung.template import (
 def _update_legend(ws: Worksheet, config: AblösungConfig) -> None:
     colors = config.colors
 
+    pause_post = next((p for p in config.posts if p.name == "Pause"), None)
+    pause_color = pause_post.color if pause_post else colors.work
+
     legend_items = [
-        (9, 8, 10, colors.work, "Ruhe / Pause"),
+        (9, 8, 10, pause_color, "Ruhe / Pause"),
         (9, 19, 21, colors.wachtlokal, "Wachtlokal"),
     ]
 
@@ -123,9 +126,7 @@ def render_schedule(
     for entry in schedule.entries:
         argb = post_color_map.get(entry.post_name)
         if argb is None:
-            if entry.state in ("ruhe", "work"):
-                argb = config.colors.work
-            elif entry.state == "wachtlokal":
+            if entry.state == "wachtlokal":
                 argb = config.colors.wachtlokal
             else:
                 continue
