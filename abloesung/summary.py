@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Dict, List
+
 
 from abloesung.config import AblösungConfig
 from abloesung.scheduler import ScheduleResult, _slots_in
@@ -16,15 +16,15 @@ def _slot_to_time(slot: int, start_hour: int) -> str:
     return f"{hour:02d}:{minute:02d}"
 
 
-def _get_person_name(person_id: int, persons: Dict[int, str]) -> str:
+def _get_person_name(person_id: int, persons: dict[int, str]) -> str:
     name = persons.get(person_id, "")
     if name:
         return name
     return f"Sdt {person_id + 1}"
 
 
-def _collect_person_stats(schedule: ScheduleResult, config: AblösungConfig) -> Dict[int, Dict[str, float]]:
-    stats: Dict[int, Dict[str, float]] = defaultdict(lambda: {"work": 0.0, "rest": 0.0})
+def _collect_person_stats(schedule: ScheduleResult, config: AblösungConfig) -> dict[int, dict[str, float]]:
+    stats: dict[int, dict[str, float]] = defaultdict(lambda: {"work": 0.0, "rest": 0.0})
     for entry in schedule.entries:
         slots = len(_slots_in(entry.start_half_hour, entry.end_half_hour))
         hours = slots * 0.5
@@ -46,21 +46,21 @@ def print_summary(schedule: ScheduleResult, config: AblösungConfig) -> None:
         for i in range(config.wachtkdt):
             name = _get_person_name(i, schedule.persons)
             names.append(name)
-        print(f"WACHKDT: {', '.join(names)} - Immer im Wachtlokal (Zuko 1)")
+        print(f"WACHKDT: {', '.join(names)} - Immer im Wachtlokal")
 
     if config.stv > 0:
         names = []
         for i in range(config.stv):
             name = _get_person_name(config.wachtkdt + i, schedule.persons)
             names.append(name)
-        print(f"STV: {', '.join(names)} - Immer im Wachtlokal (Zuko 1)")
+        print(f"STV: {', '.join(names)} - Immer im Wachtlokal")
 
     print()
 
     print("POSTEN-BESETZUNG:")
     print()
 
-    post_time_map: Dict[str, Dict[str, List[str]]] = defaultdict(lambda: defaultdict(list))
+    post_time_map: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
 
     for entry in schedule.entries:
         if entry.state == "ruhe":

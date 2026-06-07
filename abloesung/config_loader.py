@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 """Config file loader for Ablösungsplan-Generator.
 
 Supports JSON config files for easier configuration.

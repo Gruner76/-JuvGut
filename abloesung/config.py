@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
 
 
 @dataclass(frozen=True)
@@ -25,7 +24,7 @@ class AblösungConfig:
     wachtkdt: int = 1
     stv: int = 1
     ada: int = 12
-    posts: List[PostConfig] = field(
+    posts: list[PostConfig] = field(
         default_factory=lambda: [
             PostConfig("HZKO", 2),
             PostConfig("Neben", 2),
@@ -39,7 +38,7 @@ class AblösungConfig:
     wachtlokal_switch_evening: int = 20
     start_hour: int = 0
     output: str = "abloesung.xlsx"
-    names: List[str] = field(default_factory=list)
+    names: list[str] = field(default_factory=list)
     colors: ColorScheme = field(default_factory=ColorScheme)
     template: str = "Form_06.071dfi.xlsx"
     dry_run: bool = False

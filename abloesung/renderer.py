@@ -7,6 +7,7 @@ and saves the result.
 
 from __future__ import annotations
 
+import os
 import shutil
 import tempfile
 import zipfile
@@ -123,7 +124,7 @@ def render_schedule(
             for col in range(start_col, end_col):
                 ws.cell(row=person_row, column=col).fill = fill
         else:
-            for col in range(start_col, 51):
+            for col in range(start_col, FIRST_TIME_COLUMN + TIME_COLUMNS):
                 ws.cell(row=person_row, column=col).fill = fill
             for col in range(FIRST_TIME_COLUMN, end_col):
                 ws.cell(row=person_row, column=col).fill = fill
@@ -134,8 +135,6 @@ def render_schedule(
             ws.cell(row=row, column=1, value=config.names[person_id])
 
     temp_fd, temp_path = tempfile.mkstemp(suffix=".xlsx")
-    Path(temp_path).close() if hasattr(Path(temp_path), "close") else None
-    import os
     os.close(temp_fd)
 
     try:

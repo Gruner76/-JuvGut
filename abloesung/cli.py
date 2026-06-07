@@ -76,6 +76,15 @@ def _validate_start_hour(
     return value
 
 
+def _apply_color_override(cli_color, preset_color, default_color):
+    """Return CLI color if set, otherwise preset color if different from default."""
+    if cli_color is not None:
+        return cli_color
+    if preset_color != default_color:
+        return preset_color
+    return None
+
+
 @click.command(context_settings={"help_option_names": ["-h", "--help"]})
 @click.option(
     "--wachtkdt",
@@ -169,7 +178,7 @@ def _validate_start_hour(
     default=None,
     callback=_validate_hex_color,
     expose_value=True,
-    help="Hex-Farbe für Arbeits-/Ruhezeit (6 Zeichen, z.B. FF0070C0).",
+    help="Hex-Farbe für Arbeits-/Ruhezeit (6 Zeichen, z.B. 0070C0).",
 )
 @click.option(
     "--color-reserve",
@@ -183,7 +192,14 @@ def _validate_start_hour(
     type=click.STRING,
     default=None,
     callback=_validate_hex_color,
-    help="Hex-Farbe für Wachtlokal/Zuko 1 (6 Zeichen, z.B. D9D9D9).",
+    help="Hex-Farbe für Wachtlokal (6 Zeichen, z.B. D9D9D9).",
+)
+@click.option(
+    "--color-zuko1",
+    type=click.STRING,
+    default=None,
+    callback=_validate_hex_color,
+    help="Hex-Farbe für Zuko 1 (6 Zeichen, z.B. 808080).",
 )
 @click.option(
     "--color-zuko2",
@@ -243,6 +259,7 @@ def main(
     color_work: Optional[str],
     color_reserve: Optional[str],
     color_wachtlokal: Optional[str],
+    color_zuko1: Optional[str],
     color_zuko2: Optional[str],
     template: str,
     dry_run: bool,
@@ -286,14 +303,11 @@ def main(
 
         defaults = ColorScheme()
         preset_colors = preset_config.colors
-        if color_work is None and preset_colors.work != defaults.work:
-            color_work = preset_colors.work
-        if color_reserve is None and preset_colors.reserve != defaults.reserve:
-            color_reserve = preset_colors.reserve
-        if color_wachtlokal is None and preset_colors.wachtlokal != defaults.wachtlokal:
-            color_wachtlokal = preset_colors.wachtlokal
-        if color_zuko2 is None and preset_colors.zuko2 != defaults.zuko2:
-            color_zuko2 = preset_colors.zuko2
+        color_work = _apply_color_override(color_work, preset_colors.work, defaults.work)
+        color_reserve = _apply_color_override(color_reserve, preset_colors.reserve, defaults.reserve)
+        color_wachtlokal = _apply_color_override(color_wachtlokal, preset_colors.wachtlokal, defaults.wachtlokal)
+        color_zuko1 = _apply_color_override(color_zuko1, preset_colors.zuko1, defaults.zuko1)
+        color_zuko2 = _apply_color_override(color_zuko2, preset_colors.zuko2, defaults.zuko2)
 
     if config_file:
         from abloesung.config_loader import config_file_to_abloesung_config, load_config_file
@@ -323,14 +337,11 @@ def main(
 
         defaults = ColorScheme()
         file_colors = file_config_obj.colors
-        if color_work is None and file_colors.work != defaults.work:
-            color_work = file_colors.work
-        if color_reserve is None and file_colors.reserve != defaults.reserve:
-            color_reserve = file_colors.reserve
-        if color_wachtlokal is None and file_colors.wachtlokal != defaults.wachtlokal:
-            color_wachtlokal = file_colors.wachtlokal
-        if color_zuko2 is None and file_colors.zuko2 != defaults.zuko2:
-            color_zuko2 = file_colors.zuko2
+        color_work = _apply_color_override(color_work, file_colors.work, defaults.work)
+        color_reserve = _apply_color_override(color_reserve, file_colors.reserve, defaults.reserve)
+        color_wachtlokal = _apply_color_override(color_wachtlokal, file_colors.wachtlokal, defaults.wachtlokal)
+        color_zuko1 = _apply_color_override(color_zuko1, file_colors.zuko1, defaults.zuko1)
+        color_zuko2 = _apply_color_override(color_zuko2, file_colors.zuko2, defaults.zuko2)
 
     name_list: list[str] = []
     if names:
@@ -341,6 +352,7 @@ def main(
         work=color_work or defaults.work,
         reserve=color_reserve or defaults.reserve,
         wachtlokal=color_wachtlokal or defaults.wachtlokal,
+        zuko1=color_zuko1 or defaults.zuko1,
         zuko2=color_zuko2 or defaults.zuko2,
     )
 
@@ -383,6 +395,7 @@ def main(
     click.echo(f"  Arbeit/Ruhe:   #{config.colors.work}")
     click.echo(f"  Reserve:       #{config.colors.reserve}")
     click.echo(f"  Wachtlokal:    #{config.colors.wachtlokal}")
+    click.echo(f"  Zuko 1:        #{config.colors.zuko1}")
     click.echo(f"  Zuko 2:        #{config.colors.zuko2}")
     if name_list:
         click.echo()

@@ -4,7 +4,7 @@ Time model: 48 half-hour slots (0-47) = 24 hours.
   Slot 0 = start_hour:00 (default 00:00)
   Slot 47 = (start_hour - 1):30 next day
 
-Duty wheel: 12h cycle per pair (Binom)
+Duty wheel: 12h cycle per pair
   6h Ruhe → 2h Zuko1 → 2h Reserve → 2h Zuko2
   6 rotating pairs, each offset by 2 hours
 """
@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Dict, List
+
 
 from abloesung.config import AblösungConfig
 
@@ -43,13 +43,13 @@ class ScheduleEntry:
 
 @dataclass
 class ScheduleResult:
-    entries: List[ScheduleEntry]
-    persons: Dict[int, str]
+    entries: list[ScheduleEntry]
+    persons: dict[int, str]
 
 
 def generate_schedule(config: AblösungConfig) -> ScheduleResult:
-    entries: List[ScheduleEntry] = []
-    persons: Dict[int, str] = {}
+    entries: list[ScheduleEntry] = []
+    persons: dict[int, str] = {}
 
     _validate_config(config)
     _assign_commanders(config, entries, persons)
@@ -60,7 +60,7 @@ def generate_schedule(config: AblösungConfig) -> ScheduleResult:
     return ScheduleResult(entries, persons)
 
 
-def _slots_in(start: int, end: int) -> List[int]:
+def _slots_in(start: int, end: int) -> list[int]:
     if start == end:
         return list(range(TOTAL_HALF_HOURS))
     if end > start:
@@ -116,8 +116,8 @@ def _validate_config(config: AblösungConfig) -> None:
 
 def _assign_commanders(
     config: AblösungConfig,
-    entries: List[ScheduleEntry],
-    persons: Dict[int, str],
+    entries: list[ScheduleEntry],
+    persons: dict[int, str],
 ) -> None:
     """Assign Wachtkdt and StV with complementary rotation using switch times."""
     commander_total = config.wachtkdt + config.stv
@@ -157,8 +157,8 @@ def _assign_commanders(
 
 def _assign_rotating_pairs(
     config: AblösungConfig,
-    entries: List[ScheduleEntry],
-    persons: Dict[int, str],
+    entries: list[ScheduleEntry],
+    persons: dict[int, str],
     next_id: int,
 ) -> None:
     """Assign rotating pairs through the 12h duty wheel cycle.
@@ -225,11 +225,11 @@ def _state_to_post_name(state: str) -> str:
 
 
 def _validate_coverage(
-    entries: List[ScheduleEntry],
+    entries: list[ScheduleEntry],
     config: AblösungConfig,
 ) -> None:
     """Validate wachtlokal coverage at every half-hour slot."""
-    coverage: Dict[int, Dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    coverage: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
 
     for entry in entries:
         for slot in _slots_in(entry.start_half_hour, entry.end_half_hour):

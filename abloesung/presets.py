@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Dict, List
+
 
 from abloesung.config import AblösungConfig, PostConfig
 
@@ -49,7 +49,7 @@ WOCHE = AblösungConfig(
     start_hour=0,
 )
 
-_PRESETS: Dict[str, AblösungConfig] = {
+_PRESETS: dict[str, AblösungConfig] = {
     "NORMALBESTAND": NORMALBESTAND,
     "EINFACH": EINFACH,
     "WOCHE": WOCHE,
@@ -65,7 +65,7 @@ def get_preset(name: str) -> AblösungConfig:
     return _copy_config(_PRESETS[name])
 
 
-def list_presets() -> List[str]:
+def list_presets() -> list[str]:
     return sorted(_PRESETS.keys())
 
 
