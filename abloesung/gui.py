@@ -184,6 +184,14 @@ with st.sidebar:
         )
         st.session_state.stv = stv
 
+    rhythm_options = {"12/12h": (7, 19), "11/13h": (7, 20)}
+    rhythm = st.selectbox(
+        "Wachtrhythmus",
+        list(rhythm_options.keys()),
+        key="rhythm_select",
+    )
+    st.session_state.switch_morning, st.session_state.switch_evening = rhythm_options[rhythm]
+
     st.subheader("Soldaten (Sdt)")
     sdt_options = get_sdt_options(wachtkdt, stv)
     if sdt_options:
