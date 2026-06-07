@@ -482,18 +482,19 @@ if st.session_state.schedule_generated and "schedule" in st.session_state:
 
     df = pd.DataFrame(rows)
 
-    _POST_COLORS: dict[str, str] = {"Ruhe": "#C6EFCE", "Pause": "#C6EFCE"}
+    _POST_COLORS: dict[str, str] = {}
     for p in st.session_state.posts:
         display_name = get_post_display_name(p)
         _POST_COLORS[display_name] = p.get("color", "#808080")
 
+    _PAUSE_COLOR = _POST_COLORS.get("Pause", "#8FABC4")
     _WACHTLOKAL_COLOR = st.session_state.wachtlokal_color
 
     def _color_cell(val: str) -> str:
         if val == "Wachtlokal":
             bg = _WACHTLOKAL_COLOR
         elif val == "Ruhe" or val == "Pause":
-            bg = _POST_COLORS.get("Ruhe", "#C6EFCE")
+            bg = _PAUSE_COLOR
         else:
             bg = _POST_COLORS.get(val)
         if bg is None:
@@ -506,7 +507,7 @@ if st.session_state.schedule_generated and "schedule" in st.session_state:
     st.dataframe(styled, width="stretch", height=min(400, 36 + total * 30))
 
     st.subheader("Legende")
-    legend_items = [{"Posten": "Ruhe / Pause", "Farbe": _POST_COLORS.get("Ruhe", "#C6EFCE")}]
+    legend_items = [{"Posten": "Ruhe / Pause", "Farbe": _PAUSE_COLOR}]
     legend_items.append({"Posten": "Wachtlokal", "Farbe": _WACHTLOKAL_COLOR})
     for p in st.session_state.posts:
         display_name = get_post_display_name(p)
