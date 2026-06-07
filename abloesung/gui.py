@@ -24,12 +24,44 @@ st.set_page_config(
 
 st.title("Ablösungsplan-Generator")
 
+COLOR_PRESETS: dict[str, str] = {
+    "Blau": "#5B9BD5",
+    "Grün": "#70AD47",
+    "Orange": "#ED7D31",
+    "Rot": "#FF6B6B",
+    "Lila": "#9B59B6",
+    "Cyan": "#45B7D1",
+    "Grau": "#95A5A6",
+    "Braun": "#A0522D",
+    "Pink": "#E91E8C",
+    "Gold": "#F1C40F",
+}
+
+Ruhe_PALETTE: dict[str, str] = {
+    "Hellgrün": "#C6EFCE",
+    "Hellblau": "#D6EAF8",
+    "Hellgrau": "#D5D8DC",
+    "Beige": "#FDEBD0",
+    "Creme": "#FEF9E7",
+}
+
+Einsatz_PALETTE: dict[str, str] = {
+    "Blau": "#2E86C1",
+    "Grün": "#27AE60",
+    "Orange": "#E67E22",
+    "Rot": "#E74C3C",
+    "Lila": "#8E44AD",
+    "Cyan": "#17A2B8",
+    "Dunkelgrün": "#1E8449",
+    "Gold": "#D4AC0D",
+}
+
 if "posts" not in st.session_state:
     st.session_state.posts = [
-        {"type": "HZKO", "name": "", "persons": 2},
-        {"type": "HZKO", "name": "", "persons": 2},
-        {"type": "Reserve", "name": "Reserve", "persons": 2},
-        {"type": "Pause", "name": "Pause", "persons": 6},
+        {"type": "HZKO", "name": "", "persons": 2, "color": "#2E86C1"},
+        {"type": "HZKO", "name": "", "persons": 2, "color": "#5DADE2"},
+        {"type": "Reserve", "name": "Reserve", "persons": 2, "color": "#A9DFBF"},
+        {"type": "Pause", "name": "Pause", "persons": 6, "color": "#C6EFCE"},
     ]
 if "selected_preset" not in st.session_state:
     st.session_state.selected_preset = "NORMALBESTAND"
@@ -43,6 +75,8 @@ if "switch_morning" not in st.session_state:
     st.session_state.switch_morning = 7
 if "switch_evening" not in st.session_state:
     st.session_state.switch_evening = 20
+if "wachtlokal_color" not in st.session_state:
+    st.session_state.wachtlokal_color = "#1E8449"
 if "names" not in st.session_state:
     st.session_state.names = ["Wachtkdt", "StV"] + [f"Sdt {i+1}" for i in range(12)]
 if "use_names" not in st.session_state:
@@ -52,11 +86,16 @@ if "schedule_generated" not in st.session_state:
 
 
 def load_preset(preset_name: str) -> None:
-    """Preset in Session State laden."""
     preset = get_preset(preset_name)
+    default_post_colors = ["#2E86C1", "#5DADE2", "#A9DFBF", "#C6EFCE"]
     st.session_state.posts = [
-        {"type": p.name, "name": p.name if p.name in ("Reserve", "Pause") else "", "persons": p.persons}
-        for p in preset.posts
+        {
+            "type": p.name,
+            "name": p.name if p.name in ("Reserve", "Pause") else "",
+            "persons": p.persons,
+            "color": default_post_colors[i % len(default_post_colors)],
+        }
+        for i, p in enumerate(preset.posts)
     ]
     st.session_state.wachtkdt = preset.wachtkdt
     st.session_state.stv = preset.stv
@@ -67,7 +106,6 @@ def load_preset(preset_name: str) -> None:
 
 
 def get_post_display_name(post: dict) -> str:
-    """Display name for a post."""
     if post["type"] == "Reserve":
         return "Reserve"
     elif post["type"] == "Pause":
@@ -75,6 +113,34 @@ def get_post_display_name(post: dict) -> str:
     elif post["type"] == "Eigene":
         return post["name"] if post["name"] else "Eigener Posten"
     return post["name"] if post["name"] else post["type"]
+
+
+def _color_picker_with_presets(
+    label: str,
+    key: str,
+    current_value: str,
+    presets: dict[str, str],
+) -> str:
+    col1, col2 = st.columns([1, 3])
+    with col1:
+        preset_name = st.selectbox(
+            label,
+            list(presets.keys()),
+            key=f"{key}_preset",
+            label_visibility="collapsed",
+        )
+    with col2:
+        use_custom = st.checkbox("Eigen", key=f"{key}_custom", value=False)
+        if use_custom:
+            color = st.color_picker(
+                "Farbe",
+                value=current_value,
+                key=f"{key}_custom_picker",
+                label_visibility="collapsed",
+            )
+        else:
+            color = presets[preset_name]
+    return color
 
 
 with st.sidebar:
@@ -104,7 +170,6 @@ with st.sidebar:
             min_value=1,
             max_value=4,
             value=st.session_state.wachtkdt,
-            help="Anzahl Wachtkommandanten",
             key="wachtkdt_input",
         )
         st.session_state.wachtkdt = wachtkdt
@@ -115,7 +180,6 @@ with st.sidebar:
             min_value=1,
             max_value=max(1, max_stv),
             value=min(st.session_state.stv, max(1, max_stv)),
-            help="Anzahl Stellvertreter",
             key="stv_input",
         )
         st.session_state.stv = stv
@@ -129,7 +193,6 @@ with st.sidebar:
             "Anzahl Sdt",
             sdt_options,
             index=sdt_index,
-            help="Anzahl Soldaten (muss gerade sein)",
             key="sdt_input",
         )
         st.session_state.sdt = sdt
@@ -139,15 +202,21 @@ with st.sidebar:
 
     st.divider()
 
+    st.subheader("Farben")
+
+    st.caption("Wachtlokal (Einsatzzeit Wachtkdt/StV)")
+    st.session_state.wachtlokal_color = _color_picker_with_presets(
+        "Wachtlokal",
+        "wachtlokal_color",
+        st.session_state.wachtlokal_color,
+        Einsatz_PALETTE,
+    )
+
+    st.divider()
+
     st.subheader("Posten")
 
     post_types = ["HZKO", "Reserve", "Pause", "Eigene"]
-    default_colors = {
-        "HZKO": "#0070C0",
-        "Reserve": "#00B050",
-        "Pause": "#92D050",
-        "Eigene": "#808080",
-    }
 
     posts_to_remove: list[int] = []
     for i, post in enumerate(st.session_state.posts):
@@ -187,7 +256,7 @@ with st.sidebar:
             st.session_state.posts[i]["persons"] = new_count
 
         with col4:
-            current_color = post.get("color", default_colors.get(post_type, "#808080"))
+            current_color = post.get("color", "#808080")
             color = st.color_picker(
                 f"Farbe {i + 1}",
                 value=current_color,
@@ -207,7 +276,7 @@ with st.sidebar:
         st.rerun()
 
     if st.button("+ Post hinzufügen"):
-        st.session_state.posts.append({"type": "HZKO", "name": "", "persons": 1})
+        st.session_state.posts.append({"type": "HZKO", "name": "", "persons": 1, "color": "#5DADE2"})
         st.rerun()
 
     st.divider()
@@ -220,7 +289,6 @@ with st.sidebar:
             min_value=0,
             max_value=23,
             value=st.session_state.switch_morning,
-            help="Wechsel-Stunde Morgens",
             key="switch_morning_input",
         )
         st.session_state.switch_morning = switch_morning
@@ -230,7 +298,6 @@ with st.sidebar:
             min_value=0,
             max_value=23,
             value=st.session_state.switch_evening,
-            help="Wechsel-Stunde Abends",
             key="switch_evening_input",
         )
         st.session_state.switch_evening = switch_evening
@@ -293,15 +360,14 @@ with st.sidebar:
             else:
                 st.session_state.names.append(name if name else default)
 
-# MAIN AREA
 st.header("Vorschau")
 
-if st.button("🗓️ Plan generieren", type="primary", use_container_width=True):
+if st.button("🗓️ Plan generieren", type="primary", width="stretch"):
     with st.spinner("Plan wird generiert..."):
         posts = []
         for p in st.session_state.posts:
             display_name = get_post_display_name(p)
-            color_hex = p.get("color", "#0070C0")
+            color_hex = p.get("color", "#808080")
             color_argb = "FF" + color_hex.lstrip("#").upper()
             posts.append(PostConfig(name=display_name, persons=p["persons"], color=color_argb))
 
@@ -321,6 +387,8 @@ if st.button("🗓️ Plan generieren", type="primary", use_container_width=True
         else:
             names = []
 
+        wl_color_argb = "FF" + st.session_state.wachtlokal_color.lstrip("#").upper()
+
         config = AblösungConfig(
             wachtkdt=wachtkdt,
             stv=stv,
@@ -333,7 +401,7 @@ if st.button("🗓️ Plan generieren", type="primary", use_container_width=True
             wachtlokal_switch_evening=switch_evening,
             output="abloesung.xlsx",
             template="Form_06.071dfi.xlsx",
-            colors=ColorScheme(),
+            colors=ColorScheme(wachtlokal=wl_color_argb),
             names=names,
             dry_run=True,
         )
@@ -369,7 +437,6 @@ if st.session_state.schedule_generated and "schedule" in st.session_state:
     total = len(person_names)
 
     def _build_grid(schedule: ScheduleResult, total_persons: int) -> list[list[str]]:
-        """Convert ScheduleResult entries into a [person][slot] grid."""
         grid: list[list[str]] = [["Ruhe"] * 48 for _ in range(total_persons)]
         for entry in schedule.entries:
             start = entry.start_half_hour
@@ -407,36 +474,39 @@ if st.session_state.schedule_generated and "schedule" in st.session_state:
 
     df = pd.DataFrame(rows)
 
-    _CSS_COLORS: dict[str, str] = {
-        "Arbeit": "#0070C0",
-        "Ruhe": "#92D050",
-        "Wachtlokal": "#006400",
-    }
-
-    _POST_COLORS: dict[str, str] = {}
+    _POST_COLORS: dict[str, str] = {"Ruhe": "#C6EFCE", "Pause": "#C6EFCE"}
     for p in st.session_state.posts:
         display_name = get_post_display_name(p)
         _POST_COLORS[display_name] = p.get("color", "#808080")
 
+    _WACHTLOKAL_COLOR = st.session_state.wachtlokal_color
+
     def _color_cell(val: str) -> str:
-        bg = _CSS_COLORS.get(val) or _POST_COLORS.get(val)
+        if val == "Wachtlokal":
+            bg = _WACHTLOKAL_COLOR
+        elif val == "Ruhe" or val == "Pause":
+            bg = _POST_COLORS.get("Ruhe", "#C6EFCE")
+        else:
+            bg = _POST_COLORS.get(val)
         if bg is None:
             return ""
-        fg = "white" if bg in ("#0070C0", "#006400", "#808080") else "black"
+        brightness = sum(int(bg.lstrip("#")[i:i+2], 16) for i in (0, 2, 4)) / 3
+        fg = "white" if brightness < 140 else "black"
         return f"background-color: {bg}; color: {fg}"
 
     styled = df.style.map(_color_cell, subset=time_labels)
-    st.dataframe(styled, use_container_width=True, height=min(400, 36 + total * 30))
+    st.dataframe(styled, width="stretch", height=min(400, 36 + total * 30))
 
     st.subheader("Legende")
-    legend_items = []
+    legend_items = [{"Posten": "Ruhe / Pause", "Farbe": _POST_COLORS.get("Ruhe", "#C6EFCE")}]
+    legend_items.append({"Posten": "Wachtlokal", "Farbe": _WACHTLOKAL_COLOR})
     for p in st.session_state.posts:
         display_name = get_post_display_name(p)
-        color = p.get("color", "#808080")
-        legend_items.append({"Posten": display_name, "Farbe": color})
-        legend_items.append({"Posten": display_name, "Farbe": color})
+        if display_name not in ("Ruhe", "Pause"):
+            color = p.get("color", "#808080")
+            legend_items.append({"Posten": display_name, "Farbe": color})
     legend_df = pd.DataFrame(legend_items)
-    st.dataframe(legend_df, use_container_width=True, hide_index=True)
+    st.dataframe(legend_df, width="stretch", hide_index=True)
 
     st.subheader("Arbeitsstunden")
 
@@ -454,7 +524,7 @@ if st.session_state.schedule_generated and "schedule" in st.session_state:
         })
 
     hours_df = pd.DataFrame(hours_rows)
-    st.dataframe(hours_df, use_container_width=True)
+    st.dataframe(hours_df, width="stretch")
 
     st.subheader("Export")
 
@@ -479,7 +549,7 @@ if st.session_state.schedule_generated and "schedule" in st.session_state:
         data=excel_bytes,
         file_name="abloesung.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        use_container_width=True,
+        width="stretch",
     )
 else:
     st.info("Klicke auf 'Plan generieren' um eine Vorschau zu sehen.")
