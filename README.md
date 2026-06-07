@@ -25,7 +25,15 @@ pip install -e .
 pip install -e ".[dev]"
 ```
 
-Das Paket installiert zwei Kommandozeilen-Tools: `abloesung` und `abloesung-cli`.
+Nach der Installation steht der Befehl `abloesung` direkt zur Verfügung. Ohne Installation kann das Programm auch direkt via Python ausgeführt werden:
+
+```bash
+# Mit installiertem Paket
+abloesung --preset NORMALBESTAND
+
+# Ohne Installation (direkt aus dem Repository)
+python abloesung.py --preset NORMALBESTAND
+```
 
 ---
 
