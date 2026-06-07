@@ -25,43 +25,43 @@ st.set_page_config(
 st.title("Ablösungsplan-Generator")
 
 COLOR_PRESETS: dict[str, str] = {
-    "Blau": "#5B9BD5",
-    "Grün": "#70AD47",
-    "Orange": "#ED7D31",
+    "Blau": "#8FABC4",
+    "Grün": "#90C695",
+    "Orange": "#FF8C00",
     "Rot": "#FF6B6B",
     "Lila": "#9B59B6",
     "Cyan": "#45B7D1",
-    "Grau": "#95A5A6",
+    "Grau": "#808080",
     "Braun": "#A0522D",
     "Pink": "#E91E8C",
     "Gold": "#F1C40F",
 }
 
 Ruhe_PALETTE: dict[str, str] = {
-    "Hellgrün": "#C6EFCE",
-    "Hellblau": "#D6EAF8",
-    "Hellgrau": "#D5D8DC",
+    "Hellblau": "#8FABC4",
+    "Hellgrün": "#98FB98",
+    "Hellgrau": "#B0B0B0",
     "Beige": "#FDEBD0",
     "Creme": "#FEF9E7",
 }
 
 Einsatz_PALETTE: dict[str, str] = {
+    "Grau": "#808080",
+    "Orange": "#FF8C00",
     "Blau": "#2E86C1",
     "Grün": "#27AE60",
-    "Orange": "#E67E22",
     "Rot": "#E74C3C",
     "Lila": "#8E44AD",
     "Cyan": "#17A2B8",
-    "Dunkelgrün": "#1E8449",
     "Gold": "#D4AC0D",
 }
 
 if "posts" not in st.session_state:
     st.session_state.posts = [
-        {"type": "HZKO", "name": "", "persons": 2, "color": "#2E86C1"},
-        {"type": "HZKO", "name": "", "persons": 2, "color": "#5DADE2"},
-        {"type": "Reserve", "name": "Reserve", "persons": 2, "color": "#A9DFBF"},
-        {"type": "Pause", "name": "Pause", "persons": 6, "color": "#C6EFCE"},
+        {"type": "HZKO", "name": "", "persons": 2, "color": "#808080"},
+        {"type": "HZKO", "name": "", "persons": 2, "color": "#FF8C00"},
+        {"type": "Reserve", "name": "Reserve", "persons": 2, "color": "#90C695"},
+        {"type": "Pause", "name": "Pause", "persons": 6, "color": "#8FABC4"},
     ]
 if "selected_preset" not in st.session_state:
     st.session_state.selected_preset = "NORMALBESTAND"
@@ -76,7 +76,7 @@ if "switch_morning" not in st.session_state:
 if "switch_evening" not in st.session_state:
     st.session_state.switch_evening = 20
 if "wachtlokal_color" not in st.session_state:
-    st.session_state.wachtlokal_color = "#1E8449"
+    st.session_state.wachtlokal_color = "#98FB98"
 if "names" not in st.session_state:
     st.session_state.names = ["Wachtkdt", "StV"] + [f"Sdt {i+1}" for i in range(12)]
 if "use_names" not in st.session_state:
