@@ -17,6 +17,7 @@ class ColorScheme:
 class PostConfig:
     name: str
     persons: int
+    color: str = "FF0070C0"
 
 
 @dataclass

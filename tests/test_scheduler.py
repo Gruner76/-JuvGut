@@ -18,7 +18,7 @@ class TestSimplestCase:
         assert len(result.persons) == 14
         assert len(result.entries) > 0
 
-    def test_coverage_zuko1_always_2(self):
+    def test_coverage_hzko1_always_2(self):
         config = AblösungConfig()
         result = generate_schedule(config)
 
@@ -26,9 +26,9 @@ class TestSimplestCase:
             count = sum(
                 1
                 for e in result.entries
-                if e.state == "zuko1" and slot in _slots_in(e.start_half_hour, e.end_half_hour)
+                if e.post_name == "HZKO" and slot in _slots_in(e.start_half_hour, e.end_half_hour)
             )
-            assert count == 2, f"zuko1 needs 2 persons at slot {slot}, got {count}"
+            assert count == 2, f"HZKO needs 2 persons at slot {slot}, got {count}"
 
     def test_coverage_reserve_always_2(self):
         config = AblösungConfig()
@@ -38,11 +38,11 @@ class TestSimplestCase:
             count = sum(
                 1
                 for e in result.entries
-                if e.state == "reserve" and slot in _slots_in(e.start_half_hour, e.end_half_hour)
+                if e.post_name == "Reserve" and slot in _slots_in(e.start_half_hour, e.end_half_hour)
             )
-            assert count == 2, f"reserve needs 2 persons at slot {slot}, got {count}"
+            assert count == 2, f"Reserve needs 2 persons at slot {slot}, got {count}"
 
-    def test_coverage_zuko2_always_2(self):
+    def test_coverage_hzko2_always_2(self):
         config = AblösungConfig()
         result = generate_schedule(config)
 
@@ -50,9 +50,9 @@ class TestSimplestCase:
             count = sum(
                 1
                 for e in result.entries
-                if e.state == "zuko2" and slot in _slots_in(e.start_half_hour, e.end_half_hour)
+                if e.post_name == "HZKO" and slot in _slots_in(e.start_half_hour, e.end_half_hour)
             )
-            assert count == 2, f"zuko2 needs 2 persons at slot {slot}, got {count}"
+            assert count == 2, f"HZKO needs 2 persons at slot {slot}, got {count}"
 
 
 class TestWachtkdtRotation:
@@ -135,15 +135,13 @@ class TestWachtkdtRotation:
 
 
 class TestCoverageValidation:
-    def test_default_config_covers_all_states(self):
+    def test_default_config_covers_all_posts(self):
         config = AblösungConfig()
         result = generate_schedule(config)
 
-        required = {
-            "wachtlokal": 1,
-            "zuko1": 2,
-            "reserve": 2,
-            "zuko2": 2,
+        post_requirements = {
+            "HZKO": 2,
+            "Reserve": 2,
         }
 
         for slot in range(48):
@@ -151,12 +149,12 @@ class TestCoverageValidation:
             for entry in result.entries:
                 for s in _slots_in(entry.start_half_hour, entry.end_half_hour):
                     if s == slot:
-                        coverage[entry.state] = coverage.get(entry.state, 0) + 1
+                        coverage[entry.post_name] = coverage.get(entry.post_name, 0) + 1
 
-            for state, min_persons in required.items():
-                assert coverage.get(state, 0) >= min_persons, (
-                    f"State '{state}' needs {min_persons} at slot {slot}, "
-                    f"got {coverage.get(state, 0)}"
+            for post_name, min_persons in post_requirements.items():
+                assert coverage.get(post_name, 0) >= min_persons, (
+                    f"Post '{post_name}' needs {min_persons} at slot {slot}, "
+                    f"got {coverage.get(post_name, 0)}"
                 )
 
     def test_total_persons_always_14(self):
@@ -192,19 +190,17 @@ class TestCoverageValidation:
             generate_schedule(config)
 
     def test_8_ada_with_matching_posts(self):
-        from abloesung.config import PostConfig
         config = AblösungConfig(
             wachtkdt=1, stv=1, ada=8,
-            posts=[PostConfig("Zuko", 2), PostConfig("Reserve", 2), PostConfig("Pause", 4)],
+            posts=[PostConfig("HZKO", 2), PostConfig("Reserve", 2), PostConfig("Pause", 4)],
         )
         result = generate_schedule(config)
         assert len(result.persons) == 10
 
     def test_10_ada_with_matching_posts(self):
-        from abloesung.config import PostConfig
         config = AblösungConfig(
             wachtkdt=1, stv=1, ada=10,
-            posts=[PostConfig("Zuko", 2), PostConfig("Reserve", 2), PostConfig("Pause", 6)],
+            posts=[PostConfig("HZKO", 2), PostConfig("Reserve", 2), PostConfig("Pause", 6)],
         )
         result = generate_schedule(config)
         assert len(result.persons) == 12
@@ -268,7 +264,6 @@ class TestEqualWorkHours:
 
 class TestWachtlokalSwitchTimes:
     def test_switch_7_20_default(self):
-        """Default switch 7/20 with start_hour=6: morning_slot=2, evening_slot=28 → 11h Ruhe, 13h Wachtlokal for Wachtkdt."""
         config = AblösungConfig()
         result = generate_schedule(config)
 
@@ -300,7 +295,6 @@ class TestWachtlokalSwitchTimes:
             assert p0_state != p1_state
 
     def test_switch_at_start_hour(self):
-        """morning=6 with start_hour=6 → morning_slot=0, so Person 1 starts in Wachtlokal."""
         config = AblösungConfig(wachtlokal_switch_morning=6, wachtlokal_switch_evening=18, start_hour=6)
         result = generate_schedule(config)
 

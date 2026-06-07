@@ -29,16 +29,19 @@ from abloesung.template import (
 
 
 def _update_legend(ws: Worksheet, config: AblösungConfig) -> None:
-    """Write color-coded legend into header rows 9–10."""
     colors = config.colors
 
     legend_items = [
-        (9, 8, 10, colors.work, "Ruhe"),
-        (9, 19, 21, colors.reserve, "Reserve"),
-        (9, 27, 29, colors.wachtlokal, "Wachtlokal"),
-        (10, 8, 10, colors.zuko1, "Zuko 1"),
-        (10, 19, 21, colors.zuko2, "Zuko 2"),
+        (9, 8, 10, colors.work, "Ruhe / Pause"),
+        (9, 19, 21, colors.wachtlokal, "Wachtlokal"),
     ]
+
+    work_posts = [p for p in config.posts if p.name != "Pause"]
+    positions = [(9, 27, 29), (10, 8, 10), (10, 19, 21)]
+
+    for i, post in enumerate(work_posts[:3]):
+        row, color_col, label_col = positions[i]
+        legend_items.append((row, color_col, label_col, post.color, post.name))
 
     for row, color_col, label_col, color_hex, label in legend_items:
         cell = ws.cell(row=row, column=color_col)
@@ -51,11 +54,13 @@ def _state_to_fill(state: str, config: AblösungConfig) -> PatternFill | None:
     color_map = {
         "work": colors.work,
         "ruhe": colors.work,
-        "reserve": colors.reserve,
         "wachtlokal": colors.wachtlokal,
-        "zuko1": colors.zuko1,
-        "zuko2": colors.zuko2,
     }
+
+    post_color_map: dict[str, str] = {}
+    for post in config.posts:
+        post_color_map[post.name] = post.color
+
     argb = color_map.get(state)
     if argb is None:
         return None
@@ -111,10 +116,21 @@ def render_schedule(
 
     _update_legend(ws, config)
 
+    post_color_map: dict[str, str] = {}
+    for post in config.posts:
+        post_color_map[post.name] = post.color
+
     for entry in schedule.entries:
-        fill = _state_to_fill(entry.state, config)
-        if fill is None:
-            continue
+        argb = post_color_map.get(entry.post_name)
+        if argb is None:
+            if entry.state in ("ruhe", "work"):
+                argb = config.colors.work
+            elif entry.state == "wachtlokal":
+                argb = config.colors.wachtlokal
+            else:
+                continue
+
+        fill = PatternFill(start_color=argb, end_color=argb, fill_type="solid")
 
         person_row = entry.person_id + PERSON_ROW_START
         start_col = entry.start_half_hour + FIRST_TIME_COLUMN

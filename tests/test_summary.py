@@ -98,7 +98,7 @@ class TestPrintSummary:
         print_summary(result, config)
 
         captured = capsys.readouterr()
-        assert "AdA" in captured.out
+        assert "Sdt" in captured.out
 
     def test_contains_work_hours(self, capsys):
         config = AblösungConfig()

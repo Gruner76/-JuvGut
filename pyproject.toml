@@ -1,27 +1,30 @@
-[build-system]
-requires = ["setuptools>=68.0", "wheel"]
-build-backend = "setuptools.build_meta"
-
-[project]
+[tool.poetry]
 name = "abloesung"
 version = "0.1.0"
 description = "Ablösungsplan-Generator für das Schweizer Militär"
-requires-python = ">=3.10"
-dependencies = [
-    "openpyxl>=3.1.0",
-    "click>=8.1.0",
-]
+authors = ["JuvGut"]
+readme = "README.md"
+packages = [{include = "abloesung"}]
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.0",
-]
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+openpyxl = ">=3.1.0"
+click = ">=8.1.0"
+streamlit = {version = ">=1.30.0", optional = true}
+pandas = {version = ">=2.0.0", optional = true}
 
-[tool.setuptools.packages.find]
-include = ["abloesung*"]
+[tool.poetry.extras]
+gui = ["streamlit", "pandas"]
 
-[project.scripts]
+[tool.poetry.group.dev.dependencies]
+pytest = ">=7.0"
+
+[tool.poetry.scripts]
 abloesung = "abloesung.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

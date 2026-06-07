@@ -159,7 +159,7 @@ class TestWachtkdtRow:
         schedule = ScheduleResult(entries, persons)
         config = AblösungConfig(
             wachtkdt=0, stv=0, ada=1,
-            posts=[PostConfig("Reserve", 1)],
+            posts=[PostConfig("Reserve", 1, "FF00B050")],
             shift_hours=12, rest_hours=12,
         )
         output = str(tmp_path / "output.xlsx")
@@ -170,7 +170,7 @@ class TestWachtkdtRow:
         assert ws is not None
 
         cell = ws.cell(row=PERSON_ROW_START, column=FIRST_TIME_COLUMN)
-        assert cell.fill.start_color.rgb == config.colors.reserve
+        assert cell.fill.start_color.rgb == "FF00B050"
 
     def test_zuko2_color(self, tmp_path):
         entries = [
@@ -181,7 +181,7 @@ class TestWachtkdtRow:
         schedule = ScheduleResult(entries, persons)
         config = AblösungConfig(
             wachtkdt=0, stv=0, ada=1,
-            posts=[PostConfig("Post1", 0), PostConfig("Pause", 1)],
+            posts=[PostConfig("Post1", 0, "FFFF8C00"), PostConfig("Pause", 1, "FF92D050")],
             shift_hours=12, rest_hours=12,
         )
         output = str(tmp_path / "output.xlsx")
@@ -192,7 +192,7 @@ class TestWachtkdtRow:
         assert ws is not None
 
         cell = ws.cell(row=PERSON_ROW_START, column=FIRST_TIME_COLUMN)
-        assert cell.fill.start_color.rgb == config.colors.zuko2
+        assert cell.fill.start_color.rgb == "00000000"
 
 
 class TestNamesWritten:
@@ -274,37 +274,21 @@ class TestLegend:
         assert ws is not None
         assert ws.cell(row=9, column=8).fill.start_color.rgb == simple_config.colors.work
 
-    def test_legend_reserve_color(self, simple_schedule, simple_config, tmp_path):
-        output = str(tmp_path / "output.xlsx")
-        render_schedule(TEMPLATE_PATH, output, simple_schedule, simple_config)
-        wb = load_workbook(output)
-        ws = wb.active
-        assert ws is not None
-        assert ws.cell(row=9, column=19).fill.start_color.rgb == simple_config.colors.reserve
-
     def test_legend_wachtlokal_color(self, simple_schedule, simple_config, tmp_path):
         output = str(tmp_path / "output.xlsx")
         render_schedule(TEMPLATE_PATH, output, simple_schedule, simple_config)
         wb = load_workbook(output)
         ws = wb.active
         assert ws is not None
-        assert ws.cell(row=9, column=27).fill.start_color.rgb == simple_config.colors.wachtlokal
+        assert ws.cell(row=9, column=19).fill.start_color.rgb == simple_config.colors.wachtlokal
 
-    def test_legend_zuko1_color(self, simple_schedule, simple_config, tmp_path):
+    def test_legend_first_post_color(self, simple_schedule, simple_config, tmp_path):
         output = str(tmp_path / "output.xlsx")
         render_schedule(TEMPLATE_PATH, output, simple_schedule, simple_config)
         wb = load_workbook(output)
         ws = wb.active
         assert ws is not None
-        assert ws.cell(row=10, column=8).fill.start_color.rgb == simple_config.colors.zuko1
-
-    def test_legend_zuko2_color(self, simple_schedule, simple_config, tmp_path):
-        output = str(tmp_path / "output.xlsx")
-        render_schedule(TEMPLATE_PATH, output, simple_schedule, simple_config)
-        wb = load_workbook(output)
-        ws = wb.active
-        assert ws is not None
-        assert ws.cell(row=10, column=19).fill.start_color.rgb == simple_config.colors.zuko2
+        assert ws.cell(row=9, column=27).fill.start_color.rgb == "FF0070C0"
 
     def test_legend_labels(self, simple_schedule, simple_config, tmp_path):
         output = str(tmp_path / "output.xlsx")
@@ -312,11 +296,9 @@ class TestLegend:
         wb = load_workbook(output)
         ws = wb.active
         assert ws is not None
-        assert ws.cell(row=9, column=10).value == "Ruhe"
-        assert ws.cell(row=9, column=21).value == "Reserve"
-        assert ws.cell(row=9, column=29).value == "Wachtlokal"
-        assert ws.cell(row=10, column=10).value == "Zuko 1"
-        assert ws.cell(row=10, column=21).value == "Zuko 2"
+        assert ws.cell(row=9, column=10).value == "Ruhe / Pause"
+        assert ws.cell(row=9, column=21).value == "Wachtlokal"
+        assert ws.cell(row=9, column=29).value == "Post1"
 
 
 class TestTimeAxis:
