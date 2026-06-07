@@ -59,8 +59,8 @@ Einsatz_PALETTE: dict[str, str] = {
 if "posts" not in st.session_state:
     st.session_state.posts = [
         {"type": "Zuko 1", "name": "", "persons": 2, "color": "#808080"},
-        {"type": "Zuko 2", "name": "", "persons": 2, "color": "#FF8C00"},
         {"type": "Reserve", "name": "Reserve", "persons": 2, "color": "#90C695"},
+        {"type": "Zuko 2", "name": "", "persons": 2, "color": "#FF8C00"},
         {"type": "Pause", "name": "Pause", "persons": 6, "color": "#8FABC4"},
     ]
 if "selected_preset" not in st.session_state:
