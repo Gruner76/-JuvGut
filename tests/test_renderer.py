@@ -288,7 +288,7 @@ class TestLegend:
         wb = load_workbook(output)
         ws = wb.active
         assert ws is not None
-        assert ws.cell(row=9, column=27).fill.start_color.rgb == "FF0070C0"
+        assert ws.cell(row=9, column=27).fill.start_color.rgb == simple_config.colors.work
 
     def test_legend_labels(self, simple_schedule, simple_config, tmp_path):
         output = str(tmp_path / "output.xlsx")

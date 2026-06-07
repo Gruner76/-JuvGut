@@ -6,9 +6,9 @@ from dataclasses import dataclass, field
 @dataclass(frozen=True)
 class ColorScheme:
     # ARGB hex strings with alpha prefix (e.g. "FF0070C0" = fully opaque blue).
-    work: str = "FF0070C0"
-    reserve: str = "FF00B050"
-    wachtlokal: str = "FF006400"
+    work: str = "FF8FABC4"
+    reserve: str = "FF90C695"
+    wachtlokal: str = "FF98FB98"
     zuko1: str = "FF808080"
     zuko2: str = "FFFF8C00"
 
@@ -17,7 +17,7 @@ class ColorScheme:
 class PostConfig:
     name: str
     persons: int
-    color: str = "FF0070C0"
+    color: str = "FF8FABC4"
 
 
 @dataclass

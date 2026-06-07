@@ -5,7 +5,7 @@ Time model: 48 half-hour slots (0-47) = 24 hours.
   Slot 47 = (start_hour - 1):30 next day
 
 Duty wheel: 12h cycle per pair
-  6h Ruhe → 2h Zuko1 → 2h Reserve → 2h Zuko2
+  2h Einsatz → 2h Reserve → 2h Einsatz → 6h Ruhe
   6 rotating pairs, each offset by 2 hours
 """
 
@@ -22,10 +22,10 @@ CYCLE_HALF_HOURS = 24
 PAIR_SIZE = 2
 
 _ROTATION_PATTERN = [
-    (0, 12, "ruhe"),
-    (12, 16, "zuko1"),
-    (16, 20, "reserve"),
-    (20, 24, "zuko2"),
+    (0, 4, "zuko1"),
+    (4, 8, "reserve"),
+    (8, 12, "zuko2"),
+    (12, 24, "ruhe"),
 ]
 
 

@@ -3,13 +3,13 @@ from abloesung.config import AblösungConfig, ColorScheme, PostConfig
 
 class TestColorSchemeDefaults:
     def test_work_color(self):
-        assert ColorScheme().work == "FF0070C0"
+        assert ColorScheme().work == "FF8FABC4"
 
     def test_reserve_color(self):
-        assert ColorScheme().reserve == "FF00B050"
+        assert ColorScheme().reserve == "FF90C695"
 
     def test_wachtlokal_color(self):
-        assert ColorScheme().wachtlokal == "FF006400"
+        assert ColorScheme().wachtlokal == "FF98FB98"
 
     def test_zuko1_color(self):
         assert ColorScheme().zuko1 == "FF808080"
