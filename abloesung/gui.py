@@ -58,7 +58,7 @@ Einsatz_PALETTE: dict[str, str] = {
 
 if "posts" not in st.session_state:
     st.session_state.posts = [
-        {"type": "Zuko 1", "name": "", "persons": 2, "color": "#17A2B8"},
+        {"type": "Zuko 1", "name": "", "persons": 2, "color": "#808080"},
         {"type": "Zuko 2", "name": "", "persons": 2, "color": "#FF8C00"},
         {"type": "Reserve", "name": "Reserve", "persons": 2, "color": "#90C695"},
         {"type": "Pause", "name": "Pause", "persons": 6, "color": "#8FABC4"},
@@ -76,7 +76,7 @@ if "switch_morning" not in st.session_state:
 if "switch_evening" not in st.session_state:
     st.session_state.switch_evening = 20
 if "wachtlokal_color" not in st.session_state:
-    st.session_state.wachtlokal_color = "#98FB98"
+    st.session_state.wachtlokal_color = "#17A2B8"
 if "names" not in st.session_state:
     st.session_state.names = ["Wachtkdt", "StV"] + [f"Sdt {i+1}" for i in range(12)]
 if "use_names" not in st.session_state:
@@ -284,7 +284,7 @@ with st.sidebar:
         st.rerun()
 
     if st.button("+ Post hinzufügen"):
-        st.session_state.posts.append({"type": "Zuko 1", "name": "", "persons": 1, "color": "#17A2B8"})
+        st.session_state.posts.append({"type": "Zuko 1", "name": "", "persons": 1, "color": "#808080"})
         st.rerun()
 
     st.divider()
