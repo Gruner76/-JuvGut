@@ -25,12 +25,12 @@ st.set_page_config(
 st.title("Ablösungsplan-Generator")
 
 COLOR_PRESETS: dict[str, str] = {
+    "Cyan": "#17A2B8",
     "Blau": "#8FABC4",
     "Grün": "#90C695",
     "Orange": "#FF8C00",
     "Rot": "#FF6B6B",
     "Lila": "#9B59B6",
-    "Cyan": "#45B7D1",
     "Grau": "#808080",
     "Braun": "#A0522D",
     "Pink": "#E91E8C",
@@ -46,13 +46,13 @@ Ruhe_PALETTE: dict[str, str] = {
 }
 
 Einsatz_PALETTE: dict[str, str] = {
+    "Cyan": "#17A2B8",
     "Grau": "#808080",
     "Orange": "#FF8C00",
     "Blau": "#2E86C1",
     "Grün": "#27AE60",
     "Rot": "#E74C3C",
     "Lila": "#8E44AD",
-    "Cyan": "#17A2B8",
     "Gold": "#D4AC0D",
 }
 
