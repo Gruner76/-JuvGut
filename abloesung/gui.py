@@ -58,8 +58,8 @@ Einsatz_PALETTE: dict[str, str] = {
 
 if "posts" not in st.session_state:
     st.session_state.posts = [
-        {"type": "HZKO", "name": "", "persons": 2, "color": "#808080"},
-        {"type": "HZKO", "name": "", "persons": 2, "color": "#FF8C00"},
+        {"type": "Zuko 1", "name": "", "persons": 2, "color": "#17A2B8"},
+        {"type": "Zuko 2", "name": "", "persons": 2, "color": "#FF8C00"},
         {"type": "Reserve", "name": "Reserve", "persons": 2, "color": "#90C695"},
         {"type": "Pause", "name": "Pause", "persons": 6, "color": "#8FABC4"},
     ]
@@ -224,7 +224,7 @@ with st.sidebar:
 
     st.subheader("Posten")
 
-    post_types = ["HZKO", "Reserve", "Pause", "Eigene"]
+    post_types = ["Zuko 1", "Zuko 2", "Reserve", "Pause", "Eigene"]
 
     posts_to_remove: list[int] = []
     for i, post in enumerate(st.session_state.posts):
@@ -284,7 +284,7 @@ with st.sidebar:
         st.rerun()
 
     if st.button("+ Post hinzufügen"):
-        st.session_state.posts.append({"type": "HZKO", "name": "", "persons": 1, "color": "#5DADE2"})
+        st.session_state.posts.append({"type": "Zuko 1", "name": "", "persons": 1, "color": "#17A2B8"})
         st.rerun()
 
     st.divider()
