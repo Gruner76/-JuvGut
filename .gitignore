@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project-specific Excel files (except template)
+plan.xlsx
+wache.xlsx
+test_*.xlsx
+abloesung.xlsx
+Form_06.071dfi_6.6.xlsx
+Form_06.071dfi_downloaded.xlsx
+
+# Local config
+config.json
+
+# Sisyphus
+.sisyphus/

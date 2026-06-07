@@ -1,0 +1,39 @@
+{
+  "wachtkdt": 1,
+  "stv": 1,
+  "ada": 12,
+  "posts": [
+    {
+      "name": "Zuko 1",
+      "persons": 2
+    },
+    {
+      "name": "Zuko 2",
+      "persons": 2
+    },
+    {
+      "name": "Reserve",
+      "persons": 2
+    },
+    {
+      "name": "Pause",
+      "persons": 6
+    }
+  ],
+  "shift_hours": 12,
+  "rest_hours": 12,
+  "start_hour": 6,
+  "output": "abloesung.xlsx",
+  "names": [],
+  "colors": {
+    "work": "FF0070C0",
+    "reserve": "FF00B050",
+    "wachtlokal": "FF006400",
+    "zuko1": "FF808080",
+    "zuko2": "FFFF8C00"
+  },
+  "template": "Form_06.071dfi.xlsx",
+  "dry_run": false,
+  "wachtlokal_switch_morning": 7,
+  "wachtlokal_switch_evening": 20
+}

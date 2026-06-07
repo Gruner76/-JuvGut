@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abloesung"
+version = "0.1.0"
+description = "Ablösungsplan-Generator für das Schweizer Militär"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["abloesung*"]
+
+[project.scripts]
+abloesung = "abloesung.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

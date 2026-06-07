@@ -1,0 +1,456 @@
+{
+  "analysis_date": "2026-06-06",
+  "summary": "Complete analysis of Swiss military guard duty schedule (Ablösungsplan) template and hand-made reference",
+  
+  "files": {
+    "template": {
+      "filename": "Form_06.071dfi.xlsx",
+      "description": "Blank template for guard duty schedule",
+      "dimensions": {
+        "max_row": 65,
+        "max_column": 51,
+        "max_column_letter": "AY"
+      },
+      "sheet_name": "Tabelle1",
+      "protection": null,
+      "page_setup": {
+        "orientation": "landscape",
+        "paper_size": 9,
+        "scale": 99,
+        "fit_to_height": 0
+      }
+    },
+    "handmade_reference": {
+      "filename": "Form_06.071dfi_6.6.xlsx",
+      "description": "Hand-made reference showing actual guard duty schedule for Aufklärungskompanie, 6.6-7.6.2026",
+      "dimensions": {
+        "max_row": 65,
+        "max_column": 52,
+        "max_column_letter": "AZ"
+      },
+      "sheet_name": "Tabelle1",
+      "protection": null,
+      "page_setup": {
+        "orientation": "landscape",
+        "paper_size": 9,
+        "scale": 93,
+        "fit_to_height": 0
+      }
+    }
+  },
+
+  "layout": {
+    "columns": {
+      "A": {
+        "index": 1,
+        "width": 16.17,
+        "purpose": "Person names (Wer / Qui / Chi)",
+        "content_in_template": "Empty",
+        "content_in_reference": "Wm Madalena, Wm Gutknecht, Sdt Streuli, etc."
+      },
+      "B": {
+        "index": 2,
+        "width": 22.18,
+        "purpose": "Empty column (spacer)",
+        "content_in_template": "Row 12 contains label 'Zeit / Heure / Ora'",
+        "content_in_reference": "Same as template"
+      },
+      "C_to_AX": {
+        "index_start": 3,
+        "index_end": 50,
+        "column_count": 48,
+        "width_each": 1.83,
+        "purpose": "Time slots (24 hours, half-hourly resolution)",
+        "time_mapping": {
+          "resolution": "30 minutes per column",
+          "start_hour": 6,
+          "end_hour": 6,
+          "description": "Column C = 06:00, Column D = 06:30, ..., Column AX = 05:30 (next day)"
+        }
+      },
+      "AY_AZ": {
+        "columns": ["AY", "AZ"],
+        "purpose": "Extra columns (not used for time)",
+        "template_has": "AY only (col 51)",
+        "reference_has": "AY and AZ (cols 51-52)"
+      }
+    },
+    "rows": {
+      "header_rows": {
+        "1-3": {
+          "purpose": "Trilingual army name",
+          "content": {
+            "row_1": "Schweizer Armee (German)",
+            "row_2": "Armée suisse (French)",
+            "row_3": "Esercito svizzero (Italian)"
+          },
+          "font": "Arial 7.5pt bold, theme color 1"
+        },
+        "4-5": {
+          "purpose": "Empty rows (spacing)",
+          "row_height": 10.5
+        },
+        "6": {
+          "purpose": "Empty row"
+        },
+        "7": {
+          "purpose": "Document title and unit info",
+          "content_in_template": {
+            "A7": "Ablösungsliste"
+          },
+          "content_in_reference": {
+            "A7": "Ablösungsliste",
+            "G7": "Aufkl Kp (unit designation)",
+            "W7": "Wachtdienst KP Stao (guard duty KP Stao)",
+            "AS7": "6.6 - 7.6.2026 (date range)"
+          }
+        },
+        "8": {
+          "purpose": "Trilingual document title",
+          "content": {
+            "A8": "Liste de relève (French)",
+            "G8": "Ter Div 2/4 (unit subdivision)"
+          }
+        },
+        "9": {
+          "purpose": "Trilingual document title + Legend row 1",
+          "content": {
+            "A9": "Lista di turni (Italian)"
+          },
+          "legend": {
+            "H9": {"type": "color_swatch", "color": "FF0070C0", "meaning": "Ruhe (Rest)"},
+            "J9": {"type": "label", "text": "Ruhe"},
+            "S9": {"type": "color_swatch", "color": "FF00B050", "meaning": "Reserve"},
+            "U9": {"type": "label", "text": "Reserve"}
+          }
+        },
+        "10": {
+          "purpose": "Legend row 2",
+          "legend": {
+            "H10": {"type": "color_swatch", "color": "theme_1_tint_0.499984740745262", "meaning": "Zuko 1 / Wachtlokal"},
+            "J10": {"type": "label", "text": "Zuko 1; Wachtlokal"},
+            "S10": {"type": "color_swatch", "color": "theme_5_tint_0.0", "meaning": "Zuko 2"},
+            "U10": {"type": "label", "text": "Zuko 2"}
+          }
+        },
+        "11": {
+          "purpose": "Empty row (spacing)",
+          "row_height": 18.5
+        },
+        "12": {
+          "purpose": "Column header label",
+          "content": {
+            "B12": "Zeit / Heure / Ora (Time - trilingual)"
+          }
+        },
+        "13": {
+          "purpose": "Column header label",
+          "content": {
+            "A13": "Wer / Qui / Chi (Who - trilingual)"
+          }
+        }
+      },
+      "person_rows": {
+        "range": "14-27",
+        "count": 14,
+        "purpose": "Person schedule rows",
+        "note": "Each row represents one person's 24-hour schedule"
+      }
+    }
+  },
+
+  "color_scheme": {
+    "description": "4 states used in the guard duty schedule, confirmed from hand-made reference legend (rows 9-10)",
+    "states": {
+      "ruhe": {
+        "name_de": "Ruhe",
+        "name_fr": "Repos",
+        "name_it": "Riposo",
+        "meaning": "Rest/Sleep - person is off-duty and resting",
+        "color_rgb": "FF0070C0",
+        "color_type": "rgb",
+        "display_color": "Blue"
+      },
+      "reserve": {
+        "name_de": "Reserve",
+        "name_fr": "Réserve",
+        "name_it": "Riserva",
+        "meaning": "Reserve - person is available but not assigned to a post",
+        "color_rgb": "FF00B050",
+        "color_type": "rgb",
+        "display_color": "Green"
+      },
+      "zuko1_wachtlokal": {
+        "name_de": "Zuko 1; Wachtlokal",
+        "name_fr": "Zouko 1; Local de garde",
+        "name_it": "Zuko 1; Locale di guardia",
+        "meaning": "Reinforcement 1 / Guard Room - person is in the guard room, quick reaction force",
+        "color_theme": 1,
+        "color_tint": 0.499984740745262,
+        "color_type": "theme",
+        "display_color": "Grey"
+      },
+      "zuko2": {
+        "name_de": "Zuko 2",
+        "name_fr": "Zouko 2",
+        "name_it": "Zuko 2",
+        "meaning": "Reinforcement 2 - person is further away, needs more time to respond",
+        "color_theme": 5,
+        "color_tint": -0.249977111117893,
+        "color_type": "theme",
+        "display_color": "Dark Grey/Brown"
+      }
+    },
+    "note": "IMPORTANT: The legend shows BLUE = Ruhe (Rest), NOT Arbeit (Work). The original plan assumed Blue=Work, but the hand-made reference clearly maps Blue to 'Ruhe' in the legend."
+  },
+
+  "time_mapping": {
+    "description": "48 columns (C to AX) represent 24 hours at 30-minute resolution",
+    "start_hour": 6,
+    "start_minute": 0,
+    "resolution_minutes": 30,
+    "column_to_time": {
+      "C": "06:00",
+      "D": "06:30",
+      "E": "07:00",
+      "F": "07:30",
+      "G": "08:00",
+      "H": "08:30",
+      "I": "09:00",
+      "J": "09:30",
+      "K": "10:00",
+      "L": "10:30",
+      "M": "11:00",
+      "N": "11:30",
+      "O": "12:00",
+      "P": "12:30",
+      "Q": "13:00",
+      "R": "13:30",
+      "S": "14:00",
+      "T": "14:30",
+      "U": "15:00",
+      "V": "15:30",
+      "W": "16:00",
+      "X": "16:30",
+      "Y": "17:00",
+      "Z": "17:30",
+      "AA": "18:00",
+      "AB": "18:30",
+      "AC": "19:00",
+      "AD": "19:30",
+      "AE": "20:00",
+      "AF": "20:30",
+      "AG": "21:00",
+      "AH": "21:30",
+      "AI": "22:00",
+      "AJ": "22:30",
+      "AK": "23:00",
+      "AL": "23:30",
+      "AM": "00:00",
+      "AN": "00:30",
+      "AO": "01:00",
+      "AP": "01:30",
+      "AQ": "02:00",
+      "AR": "02:30",
+      "AS": "03:00",
+      "AT": "03:30",
+      "AU": "04:00",
+      "AV": "04:30",
+      "AW": "05:00",
+      "AX": "05:30"
+    }
+  },
+
+  "person_assignments_in_reference": {
+    "description": "How the 14 person rows are assigned in the hand-made reference (Aufklärungskompanie)",
+    "total_persons": 14,
+    "assignments": [
+      {
+        "row": 14,
+        "name": "Wm Madalena",
+        "rank": "Wm (Wachtmeister)",
+        "role": "Wachtmeister (not Wachtkdt in this example)",
+        "pattern": "Alternates with row 15 - when one is in Wachtlokal, other is resting"
+      },
+      {
+        "row": 15,
+        "name": "Wm Gutknecht",
+        "rank": "Wm (Wachtmeister)",
+        "role": "Wachtmeister (possibly Wachtkdt or StV)",
+        "pattern": "Alternates with row 14 - complementary to row 14"
+      },
+      {
+        "rows": "16-27",
+        "names": ["Sdt Streuli", "Sdt Ulli", "Sdt Mathis", "Sdt Gjonleshaj", "Sdt Wilhelm", "Sdt Lack", "Sdt Raschle", "Sdt Wenger", "Sdt Reich", "Sdt Burger", "Sdt Krummenacher", "Sdt Busslinger"],
+        "rank": "Sdt (Soldat)",
+        "role": "Soldiers on rotating shifts",
+        "count": 12,
+        "pattern": "Each follows a 12h rotation cycle with 4 states"
+      }
+    ]
+  },
+
+  "rotation_patterns": {
+    "wachtmeister_pattern": {
+      "description": "The two Wm (rows 14-15) alternate between Wachtlokal and Ruhe to provide 24h coverage",
+      "row_14_wm_madalena": {
+        "segments": [
+          {"state": "ruhe", "hours": 7, "time": "06:00-12:30"},
+          {"state": "zuko1_wachtlokal", "hours": 13, "time": "13:00-01:30"},
+          {"state": "ruhe", "hours": 4, "time": "02:00-05:30"}
+        ],
+        "total_wachtlokal_hours": 13,
+        "total_ruhe_hours": 11
+      },
+      "row_15_wm_gutknecht": {
+        "segments": [
+          {"state": "zuko1_wachtlokal", "hours": 7, "time": "06:00-12:30"},
+          {"state": "ruhe", "hours": 13, "time": "13:00-01:30"},
+          {"state": "zuko1_wachtlokal", "hours": 4, "time": "02:00-05:30"}
+        ],
+        "total_wachtlokal_hours": 11,
+        "total_ruhe_hours": 13
+      },
+      "coverage": "Together they provide 24h Wachtlokal coverage (13h + 11h = 24h)"
+    },
+    "soldier_pattern": {
+      "description": "Each soldier follows a 12-hour rotation cycle with 4 states, staggered across 12 soldiers",
+      "cycle_duration_hours": 12,
+      "cycle_states": [
+        {"state": "ruhe", "duration_hours": 6},
+        {"state": "zuko1_wachtlokal", "duration_hours": 2},
+        {"state": "reserve", "duration_hours": 2},
+        {"state": "zuko2", "duration_hours": 2}
+      ],
+      "note": "The cycle wraps around midnight. Each soldier has 2 complete cycles per 24h = 12h Ruhe + 4h Zuko1 + 4h Reserve + 4h Zuko2",
+      "stagger_offset": "Each pair of soldiers is offset by 2 hours from the previous pair",
+      "pairs": [
+        {"soldiers": ["Sdt Streuli", "Sdt Ulli"], "offset_hours": 0},
+        {"soldiers": ["Sdt Mathis", "Sdt Gjonleshaj"], "offset_hours": 2},
+        {"soldiers": ["Sdt Wilhelm", "Sdt Lack"], "offset_hours": 4},
+        {"soldiers": ["Sdt Raschle", "Sdt Wenger"], "offset_hours": 6},
+        {"soldiers": ["Sdt Reich", "Sdt Burger"], "offset_hours": 8},
+        {"soldiers": ["Sdt Krummenacher", "Sdt Busslinger"], "offset_hours": 10}
+      ]
+    }
+  },
+
+  "handmade_reference_schedule": {
+    "description": "Complete schedule extracted from hand-made reference",
+    "unit": "Aufklärungskompanie (Reconnaissance Company)",
+    "subunit": "Ter Div 2/4",
+    "location": "KP Stao",
+    "date_range": "6.6 - 7.6.2026",
+    "persons": [
+      {
+        "row": 14,
+        "name": "Wm Madalena",
+        "schedule": "06:00-12:30 RUHE | 13:00-01:30 ZUKO1/WACHTLOKAL | 02:00-05:30 RUHE"
+      },
+      {
+        "row": 15,
+        "name": "Wm Gutknecht",
+        "schedule": "06:00-12:30 ZUKO1/WACHTLOKAL | 13:00-01:30 RUHE | 02:00-05:30 ZUKO1/WACHTLOKAL"
+      },
+      {
+        "row": 16,
+        "name": "Sdt Streuli",
+        "schedule": "06:00-08:30 RUHE | 09:00-09:30 ZUKO1 | 10:00-10:30 RESERVE | 11:00-11:30 ZUKO2 | 12:00-17:30 RUHE | 18:00-18:30 ZUKO1 | 19:00-19:30 RESERVE | 20:00-20:30 ZUKO2 | 21:00-05:30 RUHE"
+      },
+      {
+        "row": 17,
+        "name": "Sdt Ulli",
+        "schedule": "Same as Sdt Streuli (paired)"
+      },
+      {
+        "row": 18,
+        "name": "Sdt Mathis",
+        "schedule": "06:00-06:30 ZUKO2 | 07:00-12:30 RUHE | 13:00-13:30 ZUKO1 | 14:00-14:30 RESERVE | 15:00-15:30 ZUKO2 | 16:00-21:30 RUHE | 22:00-22:30 ZUKO1 | 23:00-23:30 RESERVE | 00:00-05:30 ZUKO2"
+      },
+      {
+        "row": 19,
+        "name": "Sdt Gjonleshaj",
+        "schedule": "Same as Sdt Mathis (paired)"
+      },
+      {
+        "row": 20,
+        "name": "Sdt Wilhelm",
+        "schedule": "06:00-06:30 RESERVE | 07:00-07:30 ZUKO2 | 08:00-13:30 RUHE | 14:00-14:30 ZUKO1 | 15:00-15:30 RESERVE | 16:00-16:30 ZUKO2 | 17:00-22:30 RUHE | 23:00-23:30 ZUKO1 | 00:00-00:30 RESERVE"
+      },
+      {
+        "row": 21,
+        "name": "Sdt Lack",
+        "schedule": "Same as Sdt Wilhelm (paired)"
+      },
+      {
+        "row": 22,
+        "name": "Sdt Raschle",
+        "schedule": "06:00-06:30 ZUKO1 | 07:00-07:30 RESERVE | 08:00-08:30 ZUKO2 | 09:00-14:30 RUHE | 15:00-15:30 ZUKO1 | 16:00-16:30 RESERVE | 17:00-17:30 ZUKO2 | 18:00-23:30 RUHE | 00:00-00:30 ZUKO1"
+      },
+      {
+        "row": 23,
+        "name": "Sdt Wenger",
+        "schedule": "Same as Sdt Raschle (paired)"
+      },
+      {
+        "row": 24,
+        "name": "Sdt Reich",
+        "schedule": "06:00-06:30 RUHE | 07:00-07:30 ZUKO1 | 08:00-08:30 RESERVE | 09:00-09:30 ZUKO2 | 10:00-15:30 RUHE | 16:00-16:30 ZUKO1 | 17:00-17:30 RESERVE | 18:00-18:30 ZUKO2 | 19:00-05:30 RUHE"
+      },
+      {
+        "row": 25,
+        "name": "Sdt Burger",
+        "schedule": "Same as Sdt Reich (paired)"
+      },
+      {
+        "row": 26,
+        "name": "Sdt Krummenacher",
+        "schedule": "06:00-08:30 RUHE | 09:00-09:30 ZUKO1 | 10:00-10:30 RESERVE | 11:00-11:30 ZUKO2 | 12:00-17:30 RUHE | 18:00-18:30 ZUKO1 | 19:00-19:30 RESERVE | 20:00-20:30 ZUKO2 | 21:00-05:30 RUHE"
+      },
+      {
+        "row": 27,
+        "name": "Sdt Busslinger",
+        "schedule": "Same as Sdt Krummenacher (paired)"
+      }
+    ]
+  },
+
+  "coverage_analysis": {
+    "description": "How many persons are in each state at any given time",
+    "note": "This analysis is for the hand-made reference with 2 Wm + 12 Sdt",
+    "hourly_coverage": {
+      "06:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "08:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "10:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "12:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "14:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "16:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "18:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "20:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "22:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "00:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "02:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2},
+      "04:00": {"ruhe": 8, "reserve": 1, "zuko1": 3, "zuko2": 2}
+    },
+    "summary": "At any given time: 8 persons resting, 1 in reserve, 3 in Wachtlokal (Zuko 1), 2 as Zuko 2"
+  },
+
+  "template_vs_reference_differences": {
+    "description": "Key differences between blank template and hand-made reference",
+    "column_count": "Template: 51 (A-AY), Reference: 52 (A-AZ)",
+    "colors": "Template: No colors, Reference: 5 color states used",
+    "header_content": "Template: Only trilingual labels, Reference: Added unit info, date, legend",
+    "person_names": "Template: Empty, Reference: Filled with actual names",
+    "schedule_data": "Template: Empty, Reference: Complete 24h schedule with colors"
+  },
+
+  "formulas_and_features": {
+    "merged_cells": "None found in either file",
+    "conditional_formatting": "None found",
+    "data_validations": "None found",
+    "comments": "None found",
+    "hidden_rows": "None found",
+    "hidden_columns": "None found",
+    "print_settings": "Landscape orientation, A4 paper (size 9), scale 93-99%"
+  }
+}
